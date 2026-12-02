@@ -35,8 +35,6 @@ namespace CHUJSTUDIO_RPC
 
                 Console.WriteLine("fl64 is running!", Console.ForegroundColor);
                 RPC.startRPC();
-                // do checking later
-                Console.WriteLine("RPC is up");
             }
             else
             {
@@ -44,7 +42,6 @@ namespace CHUJSTUDIO_RPC
             = ConsoleColor.Red;
 
                 Console.WriteLine("fl64 is not running", Console.ForegroundColor);
-                // do checking later
                 Console.WriteLine("tip: try running it!", Console.ForegroundColor);
             }
 
