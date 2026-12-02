@@ -12,7 +12,7 @@
 This project uses **.NET (4.7.2)** and **[DiscordRichPresence Pkg](https://www.nuget.org/packages/DiscordRichPresence)** ver. **1.5.0.51**
 
 ## Download This shit
-**[🔥🔥🔥Download Latest Shit🔥🔥🔥](https://github.com/cfels/CHUJSTUDIO_RPC)**
+**[🔥🔥🔥Download Latest Shit🔥🔥🔥](https://github.com/cfels/CHUJSTUDIO_RPC/releases)**
 
 ## Compiling
 you will need .NET Framework (4.7.2) <br>
@@ -20,4 +20,4 @@ you will need .NET Framework (4.7.2) <br>
 **2.** now just run it!
 
 ## License
-this project is under MIT License, so make sure to respect it
+this project is under **[MIT License](https://github.com/cfels/CHUJSTUDIO_RPC/blob/master/LICENSE)**, so make sure to respect it
