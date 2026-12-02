@@ -414,7 +414,9 @@ namespace CHUJSTUDIO_RPC
             client.ClearPresence();
             client.Dispose();
 
-            Console.WriteLine("Presence stopped");
+            Console.ForegroundColor = ConsoleColor.Red;
+
+            Console.WriteLine("Presence stopped", Console.ForegroundColor);
         }
     }
 }
