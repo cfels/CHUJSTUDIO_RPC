@@ -12,9 +12,6 @@ namespace CHUJSTUDIO_RPC
     {
         static void Main(string[] args)
         {
-            // specify fl process
-            Process[] fl64 = Process.GetProcessesByName("FL64");
-
             Console.ForegroundColor =
             ConsoleColor.Magenta;
 
@@ -28,22 +25,7 @@ namespace CHUJSTUDIO_RPC
                                              made by moxiu -- https://moxiu.vacpro.fyi
 ", Console.ForegroundColor);
 
-            if (fl64.Length > 0)
-            {
-                Console.ForegroundColor
-            = ConsoleColor.Green;
-
-                Console.WriteLine("fl64 is running!", Console.ForegroundColor);
-                RPC.startRPC();
-            }
-            else
-            {
-                Console.ForegroundColor
-            = ConsoleColor.Red;
-
-                Console.WriteLine("fl64 is not running", Console.ForegroundColor);
-                Console.WriteLine("tip: try running it!", Console.ForegroundColor);
-            }
+            RPC.startRPC();
 
             // prevent from closing until enter
             StringAddString s = new StringAddString();

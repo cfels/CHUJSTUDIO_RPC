@@ -312,12 +312,12 @@ namespace CHUJSTUDIO_RPC
             // presence
             presence = new RichPresence()
             {
-                Details = "Waiting for FL Studio...",
-                State = "initializing...",
+                Details = "CHUJS STUDIoFGDKJFGDJK",
+                State = "gdfjhfghjkfg",
                 Assets = new Assets()
                 {
                     LargeImageKey = "image_large",
-                    LargeImageText = "FL Studio",
+                    LargeImageText = "CHUJSTDUIO",
                     SmallImageKey = "image_small"
                 },
                 Buttons = new Button[]
@@ -330,17 +330,34 @@ namespace CHUJSTUDIO_RPC
                 }
             };
 
-            client.Initialize();
+            Console.ForegroundColor = ConsoleColor.Green;
+            // specify fl process
+            Process[] fl64 = Process.GetProcessesByName("FL64");
+
+            if (fl64.Length > 0)
+            {
+                Console.ForegroundColor
+            = ConsoleColor.Green;
+
+                Console.WriteLine("fl64 is running!", Console.ForegroundColor);
+                client.Initialize();
+            }
+            else
+            {
+                
+                Console.ForegroundColor
+            = ConsoleColor.Red;
+
+                Console.WriteLine("fl64 is not running", Console.ForegroundColor);
+                Console.WriteLine("tip: try running it!", Console.ForegroundColor);
+            }
 
             bool wasRunning = false;
             DateTime? flStart = null;
             string lastProject = null;
             float lastBpm = 0f;
             string currentState = null;
-            DateTime lastStateChange = DateTime.UtcNow;   // new
-
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine("RPC started!");
+            DateTime lastStateChange = DateTime.UtcNow;
 
             // monitor loop
             while (true)
@@ -417,6 +434,10 @@ namespace CHUJSTUDIO_RPC
             Console.ForegroundColor = ConsoleColor.Red;
 
             Console.WriteLine("Presence stopped", Console.ForegroundColor);
+
+            // final exit
+            System.Threading.Thread.Sleep(200);
+            System.Environment.Exit(0);
         }
     }
 }
