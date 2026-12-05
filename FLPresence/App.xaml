@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="FLPresence.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FLPresence">
+
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Custom Fonts -->
+            <FontFamily x:Key="InstrumentSerif">
+                ms-appx:///Assets/Fonts/InstrumentSerif-Regular.ttf#Instrument Serif
+            </FontFamily>
+
+            <FontFamily x:Key="InstrumentSerifItalic">
+                ms-appx:///Assets/Fonts/InstrumentSerif-Italic.ttf#Instrument Serif
+            </FontFamily>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

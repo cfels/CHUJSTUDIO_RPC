@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "FLPresence (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "FLPresence (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

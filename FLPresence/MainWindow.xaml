@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="FLPresence.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:FLPresence"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="FLPresence"
+    mc:Ignorable="d">
+
+    <Window.SystemBackdrop>
+        <local:UnRetardedAcrylicDrop />
+    </Window.SystemBackdrop>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TitleBar x:Name="AppTitleBar" Title="FLPresence">
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="Assets/AppIcon.ico" />
+            </TitleBar.IconSource>
+        </TitleBar>
+
+        <Grid Grid.Row="1" Loaded="MainContentGrid_Loaded">
+
+            <Frame x:Name="RootFrame" />
+
+            <StackPanel
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Margin="15,110,0,0"
+                Spacing="16">
+
+                <Button
+                    x:Name="LogoButton"
+                    Width="250"
+                    Height="250"
+                    Padding="0"
+                    BorderThickness="0"
+                    CornerRadius="0"
+                    Background="Transparent"
+                    HorizontalAlignment="Center"
+                    RenderTransformOrigin="0.5,0.5"
+                    Click="LogoButton_Click">
+
+                    <Button.Resources>
+                        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="Transparent" />
+                        <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Transparent" />
+                        <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="Transparent" />
+                        <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+                        <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+                        <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="Transparent" />
+                    </Button.Resources>
+
+                    <Button.RenderTransform>
+                        <CompositeTransform
+                            x:Name="LogoScale"
+                            ScaleX="1"
+                            ScaleY="1" />
+                    </Button.RenderTransform>
+
+                    <Image
+                        x:Name="LogoImage"
+                        Source="ms-appx:///Assets/Logo.png"
+                        Width="250"
+                        Height="250"
+                        Stretch="Fill"
+                        IsHitTestVisible="False"
+                        Opacity="0">
+                        <Image.RenderTransform>
+                            <RotateTransform
+                                x:Name="LogoRotation"
+                                CenterX="125"
+                                CenterY="125"
+                                Angle="-90" />
+                        </Image.RenderTransform>
+                    </Image>
+                </Button>
+
+                <TextBlock
+                    x:Name="ChujFLP"
+                    Text="FLPresence"
+                    FontFamily="{StaticResource InstrumentSerif}"
+                    FontSize="36"
+                    HorizontalAlignment="Center"
+                    Opacity="0">
+                    <TextBlock.RenderTransform>
+                        <CompositeTransform
+                            x:Name="TitleTransform"
+                            TranslateY="30"
+                            ScaleX="0.94"
+                            ScaleY="0.94" />
+                    </TextBlock.RenderTransform>
+                </TextBlock>
+
+                <Button
+                    x:Name="btn1"
+                    Content="Start RPC?"
+                    HorizontalAlignment="Center"
+                    Click="startRPC_btn"
+                    Opacity="0">
+                    <Button.RenderTransform>
+                        <CompositeTransform
+                            x:Name="StartTransform"
+                            TranslateY="30"
+                            ScaleX="0.94"
+                            ScaleY="0.94" />
+                    </Button.RenderTransform>
+                </Button>
+
+                <Button
+                    x:Name="btn2"
+                    Content="Stop RPC?"
+                    HorizontalAlignment="Center"
+                    Click="stopRPC_btn"
+                    Opacity="0">
+                    <Button.RenderTransform>
+                        <CompositeTransform
+                            x:Name="StopTransform"
+                            TranslateY="30"
+                            ScaleX="0.94"
+                            ScaleY="0.94" />
+                    </Button.RenderTransform>
+                </Button>
+
+            </StackPanel>
+
+            <StackPanel
+                x:Name="FooterLinks"
+                Orientation="Horizontal"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="15,0,0,16"
+                Spacing="8"
+                Opacity="0">
+
+                <HyperlinkButton
+                    x:Name="GithubRepoLink"
+                    NavigateUri="https://github.com/cfels"
+                    Padding="8"
+                    Background="Transparent"
+                    BorderThickness="0">
+
+                    <Image
+                        Source="ms-appx:///Assets/github-logo.svg"
+                        Width="32"
+                        Height="32"
+                        Stretch="Uniform"
+                        IsHitTestVisible="False" />
+
+                </HyperlinkButton>
+
+                <HyperlinkButton
+                    x:Name="CodebergRepoLink"
+                    NavigateUri="https://codeberg.org/cfels"
+                    Padding="8"
+                    Background="Transparent"
+                    BorderThickness="0">
+
+                    <Image
+                        Source="ms-appx:///Assets/codeberg.svg"
+                        Width="32"
+                        Height="32"
+                        Stretch="Uniform"
+                        IsHitTestVisible="False" />
+
+                </HyperlinkButton>
+
+                <Button
+                    x:Name="SettingsButton"
+                    Padding="8"
+                    Background="Transparent"
+                    BorderThickness="0">
+
+                    <Image
+                        Source="ms-appx:///Assets/settings.svg"
+                        Width="32"
+                        Height="32"
+                        Stretch="Uniform"
+                        IsHitTestVisible="False" />
+
+                    <Button.Flyout>
+                        <Flyout x:Name="SettingsFlyout" Placement="Top" ShouldConstrainToRootBounds="False">
+
+                            <Flyout.SystemBackdrop>
+                                <local:UnRetardedAcrylicDrop />
+                            </Flyout.SystemBackdrop>
+
+                            <Flyout.FlyoutPresenterStyle>
+                                <Style TargetType="FlyoutPresenter">
+                                    <Setter Property="Background" Value="Transparent" />
+                                </Style>
+                            </Flyout.FlyoutPresenterStyle>
+
+                            <StackPanel Spacing="12">
+
+                                <ToggleSwitch
+                                    x:Name="MatchLogoSwitch"
+                                    Header="Blur Uses Logo colors?"
+                                    Loaded="matchLogoSwitch_loaded"
+                                    Toggled="matchLogo_toggled" />
+
+                                <ToggleSwitch
+                                    x:Name="LogoAnimSwitch"
+                                    Header="smth upon clicking da logo?"
+                                    Loaded="logoAnimSwitch_loaded"
+                                    Toggled="logoAnim_toggled" />
+
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+            </StackPanel>
+
+            <Border
+                x:Name="openflbro"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="0,0,0,80"
+                Padding="16"
+                CornerRadius="8"
+                Opacity="0"
+                Translation="0,40,0"
+                IsHitTestVisible="False"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1">
+
+                <Border.OpacityTransition>
+                    <ScalarTransition Duration="0:0:0.25" />
+                </Border.OpacityTransition>
+
+                <Border.TranslationTransition>
+                    <Vector3Transition Duration="0:0:0.3" />
+                </Border.TranslationTransition>
+
+                <StackPanel Spacing="12">
+                    <TextBlock Text="FL ain't running gng." />
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button
+                            Content="Open FL"
+                            Style="{StaticResource AccentButtonStyle}"
+                            Click="openFL_btn" />
+
+                        <Button
+                            Content="Nah"
+                            Click="dismissFL_btn" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </Grid>
+</Window>

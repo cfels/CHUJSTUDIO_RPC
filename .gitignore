@@ -1,0 +1,30 @@
+# Build out
+bin/
+obj/
+publish/
+artifacts/
+
+# VS
+.vs/
+*.user
+*.suo
+*.pubxml.user
+
+# sign keys / packaging out
+*.pfx
+*.snk
+AppPackages/
+BundleArtifacts/
+*.msix
+*.msixbundle
+*.appx
+
+# Installer out
+dist/
+Output/
+*Setup*.exe
+
+# misc
+*.log
+.idea/
+Thumbs.db
