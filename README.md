@@ -11,11 +11,11 @@
 ## Screenshots
 <table border="0">
   <tr>
-  <td><img src="FLPresence/Assets/Screenshots/FLPresence_Main.png" width="460"></td>
+  <td><img src="FLPresence/Assets/Screenshots/FLPresence_Main.png" width="300"></td>
     <td>
-      <img src="FLPresence/Assets/Screenshots/FLPresence_Szczochy.png" width="400">
-      <img src="FLPresence/Assets/Screenshots/FLPresence_Settings.png" width="400"><br>
-      <img src="FLPresence/Assets/Screenshots/FLPresence_Popup.png" width="400"><br>
+      <img src="FLPresence/Assets/Screenshots/FLPresence_Szczochy.png" width="150">
+      <img src="FLPresence/Assets/Screenshots/FLPresence_Settings.png" width="150"><br>
+      <img src="FLPresence/Assets/Screenshots/FLPresence_Popup.png" width="150"><br>
     </td>
   </tr>
 </table>
