@@ -4,7 +4,7 @@
 
 **a simple FL Studio RPC app written in C#, .NET 10.0, WinUi3**
 
-<img width="1400" height="250" alt="fljewdio" src="FLPresence/Assets/logo.png" />
+<img width="1400" height="250" alt="fljewdio" src="FLPresence/Assets/Logo.png" />
 
 </div>
 
